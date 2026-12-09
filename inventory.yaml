@@ -1,0 +1,28 @@
+all:
+  vars:
+    ansible_network_os: cisco.ios.ios
+    ansible_connection: ansible.netcommon.network_cli
+    ansible_user: salma
+    ansible_password: salma
+    ansible_become: yes
+    ansible_become_method: enable
+    ansible_become_password: salma
+  children:
+    routers:
+      hosts:
+        R1:
+          ansible_host: 10.0.137.90
+    switches:
+      hosts:
+        CORE:
+          ansible_host: 10.0.137.75
+        S1:
+          ansible_host: 10.0.137.123
+        S2:
+          ansible_host: 10.0.137.74
+        S3:
+          ansible_host: 10.0.137.122
+        S4:
+          ansible_host: 10.0.137.171
+        S5:
+          ansible_host: 10.0.137.219
